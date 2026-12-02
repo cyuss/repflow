@@ -1,11 +1,11 @@
-# Connect IQ Store listing — RepFlow 1.1.0
+# Connect IQ Store listing — RepFlow 1.1.1
 
 Field by field, in the order of the upload form. Everything here is ready to
 paste; the images are rendered by `python3 store-assets/listing/render.py`.
 
 ## App file
 
-`build/release/RepFlow-1.1.0.iq` (made by `just package`, no Hevy key inside).
+`build/release/RepFlow-1.1.1.iq` (made by `just package`, no Hevy key inside).
 
 ## Title
 
@@ -66,13 +66,13 @@ chapter of a workout, so the five together walk through the whole app:
    training effect, Body Battery, HR zones, records.
 4. `4-every-muscle.jpg` — **See what you're skipping.** This week's volume per
    muscle; 82 movements, Garmin Connect, Hevy sync.
-5. `5-progress.jpg` — **Consistency you can see.** The week, sessions per week
-   and the glance.
+5. `5-progress.jpg` — **Consistency you can see.** The week and sessions per
+   week.
 
 The first image is the one shown in search results: keep it first.
 
 The native captures (454 x 454, Fenix 9 Pro 47 mm) the images are built from
-are in `store-assets/screenshots/`; `10-glance.png` is the glance card.
+are in `store-assets/screenshots/`.
 
 ## Support / contact
 

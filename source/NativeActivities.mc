@@ -5,8 +5,8 @@ import Toybox.Activity;
 import Toybox.UserProfile;
 
 //! What the watch itself knows about past training, and the calendar the
-//! Analytics figures are cut by. Annotated for the glance, which counts the
-//! week live, so it stays small and depends on nothing in the app.
+//! Analytics figures are cut by. It stays small and depends on nothing else
+//! in the app.
 //!
 //! **What the watch gives is a summary, and only a summary.**
 //! `UserProfile.getUserActivityHistory()` reports a sport, a start, a duration
@@ -22,7 +22,7 @@ import Toybox.UserProfile;
 //! **RepFlow's own sessions are in that history as well** — RepFlow records a
 //! real TRAINING activity — so anything that starts within MATCH_SECONDS of a
 //! logged RepFlow session is that session, and is not counted a second time.
-(:glance :analytics)
+(:analytics)
 module NativeActivities {
 
     //! How far apart two starts can be and still be the same session. The

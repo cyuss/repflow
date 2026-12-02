@@ -159,10 +159,9 @@ hand-off that asks for confirmation every time. Decided, with the alternatives
 | File | Role |
 |---|---|
 | `SessionLog.mc` | every saved session, exercises and muscles included, one Storage value per month, twelve months |
-| `NativeActivities.mc` | the watch's own activity history (date and duration only) and the calendar; loaded in the glance |
-| `AnalyticsData.mc` | Garmin cache, deduplication against RepFlow, period totals, the glance's cache |
+| `NativeActivities.mc` | the watch's own activity history (date and duration only) and the calendar |
+| `AnalyticsData.mc` | Garmin cache, deduplication against RepFlow, period totals |
 | `AnalyticsViews.mc` | overview pages, charts, history, session detail |
-| `AnalyticsGlance.mc` | the glance (Connect IQ 4+), drawn in 32–64 KB from one small Storage value |
 | `AnalyticsHooks.mc` / `AnalyticsOff.mc` | the only entry points the rest of the app uses; the empty one is built for products too small to hold Analytics (see `monkey.jungle`) |
 | `DevLaunch.mc` | simulator launch modes, patched per build by `scripts/build.sh` |
 
@@ -171,6 +170,5 @@ adds to counts and time, never to volume, sets or reps, and every screen that
 mixes the two says so. A RepFlow session is also a Garmin activity, so anything
 starting within five minutes of a logged RepFlow session is that session.
 
-Simulator: `just sim-analytics`, `just sim-glance` (the glance at its real
-size, full screen), `just glance-memory` (the simulator's real glance mode, for the memory limit); `DEMO=1` overwrites
+Simulator: `just sim-analytics`; `DEMO=1` overwrites
 the simulator's history with ten weeks of demo sessions.

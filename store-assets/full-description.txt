@@ -26,11 +26,10 @@ Every session ends with a recap worth reading:
 - The records that fell
 - This week's volume per muscle group, so you can see what you are skipping
 
-ANALYTICS AND GLANCE
+ANALYTICS
 - Your week, your month and the last 30 days: sessions, time, volume, sets and reps
 - Your other Garmin activities counted alongside, never twice
 - Sessions per week over time, and a full history you can filter
-- A glance that shows your week day by day without opening the app
 
 BUILD ON THE WATCH
 - 82 movements across ten muscle groups

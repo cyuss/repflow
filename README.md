@@ -66,9 +66,6 @@ where you are going next.
 3. On the watch, RepFlow is in your list of activities/apps. Add it to your
    favourites so it is one press away.
 
-Optional: add the **RepFlow glance** to your glance loop to see your week
-without opening the app.
-
 ### Compatible watches
 
 | Family | Models |
@@ -99,7 +96,7 @@ The first screen is your workout list:
   ten muscle groups, picked by muscle group.
 - **Import from Hevy** — brings your Hevy routines to the watch (see
   [Hevy sync](#hevy-sync)).
-- **Analytics** — your week, month and history (see [Analytics](#6-analytics-and-the-glance)).
+- **Analytics** — your week, month and history (see [Analytics](#7-analytics)).
 
 Sets, reps, load, rest and the order of a workout can all be edited on the watch.
 
@@ -184,11 +181,11 @@ the recap, page by page with **UP / DOWN**:
 There are also pages for each exercise, effort (RPE) per muscle group, and the
 records that fell.
 
-### 7. Analytics and the glance
+### 7. Analytics
 
-| This week | Sessions per week | Glance |
-|:---:|:---:|:---:|
-| <img src="store-assets/screenshots/08-analytics-week.png" width="200"> | <img src="store-assets/screenshots/09-analytics-trend.png" width="200"> | <img src="store-assets/screenshots/10-glance.png" width="260"> |
+| This week | Sessions per week |
+|:---:|:---:|
+| <img src="store-assets/screenshots/08-analytics-week.png" width="200"> | <img src="store-assets/screenshots/09-analytics-trend.png" width="200"> |
 
 **Analytics** (from the workout list) shows your week, your month and the last
 30 days — sessions, time, volume, sets and reps, against the period before —
@@ -197,11 +194,6 @@ Press **START** for the full history, filterable by period and source.
 
 Your other Garmin strength activities are counted too, and never twice. Garmin
 does not give their loads, so volume is RepFlow's alone.
-
-The **glance** shows your week day by day: sessions this week, against last
-week, and the week's volume. Opening RepFlow from the glance goes straight to
-Analytics, and **BACK** returns to the glance loop: no workout is started by
-accident.
 
 ## Settings
 
@@ -304,7 +296,7 @@ Hevy account only if you add a key. The full
 | **Effort (RPE)** | On the scale Hevy's API accepts, rated after the set, costing no extra press — averaged per muscle group at the end |
 | **Rest, two ways** | A countdown, or a clock that runs until you say stop |
 | **Recap** | Totals, training effect, Body Battery, time in zone, per-exercise breakdown, RPE per muscle, records, the week's volume by muscle |
-| **Analytics and glance** | Week, month, 30 days, eight-week trends, full history; your week on the glance |
+| **Analytics** | Week, month, 30 days, eight-week trends, full history |
 | **Battery** | Nothing redrawn while the screen is off |
 
 ---
@@ -344,7 +336,6 @@ also exists in the `justfile` (`just sim`, `just test`, …).
 Useful in the simulator:
 
 ```sh
-just sim-glance              # the glance, centred, as the watch draws it
 DEMO=1 just sim-analytics    # Analytics with a believable demo year
 just sim-recap               # the recap of a finished Push Day
 just sim-showcase set        # staged workout screens (set | rest | overview)

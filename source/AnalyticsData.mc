@@ -36,8 +36,6 @@ module AnalyticsData {
     const KEEP_SECONDS = 400 * 86400;
     //! How close two Garmin starts must be to be the same activity.
     const SAME_ACTIVITY_SECONDS = 60;
-    //! RepFlow sessions the glance is handed, in days.
-    const GLANCE_DAYS = 15;
 
     // ------------------------------------------------------------------
     // Garmin sessions
@@ -198,44 +196,6 @@ module AnalyticsData {
             s.reps += r[SessionLog.R_REPS] as Number;
         }
         return s;
-    }
-
-    // ------------------------------------------------------------------
-    // What the glance reads
-    // ------------------------------------------------------------------
-
-    //! Hand the glance the little it cannot work out for itself.
-    //!
-    //! The glance runs in a few dozen kilobytes and cannot afford to read the
-    //! log, so it is given the last two weeks of RepFlow sessions as
-    //! [start, kg, seconds] and the most recent session's name. It counts the
-    //! Garmin side itself, live, so a native session shows up without RepFlow
-    //! having been opened since.
-    public function writeGlanceCache(now as Number) as Void {
-        var recent = SessionLog.since(now - GLANCE_DAYS * DAY);
-        var rf = [] as Array;
-        for (var i = 0; i < recent.size(); i++) {
-            var r = recent[i] as Array;
-            rf.add([r[SessionLog.R_START], r[SessionLog.R_VOLUME], r[SessionLog.R_DURATION]] as Array);
-        }
-        var lastStart = 0;
-        var lastName = "";
-        // The newest session may be older than the two weeks above.
-        var back = recent.size() > 0 ? recent : SessionLog.since(now - 62 * DAY);
-        if (back.size() > 0) {
-            var last = back[back.size() - 1] as Array;
-            lastStart = last[SessionLog.R_START] as Number;
-            lastName = last[SessionLog.R_NAME] as String;
-        }
-        var cache = {} as Dictionary<String, Storage.ValueType>;
-        cache["rf"] = rf as Storage.ValueType;
-        cache["ls"] = lastStart;
-        cache["ln"] = lastName;
-        cache["imp"] = Units.imperial();
-        try {
-            Storage.setValue(AnalyticsKeys.GLANCE, cache as Storage.ValueType);
-        } catch (e) {
-        }
     }
 
     // ------------------------------------------------------------------

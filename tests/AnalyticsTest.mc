@@ -176,18 +176,6 @@ function testAnalyticsCalendar(logger as Test.Logger) as Boolean {
     return true;
 }
 
-//! The glance formats volume without Theme or Units, which it cannot load.
-//! It has to agree with them.
-(:test :analytics)
-function testGlanceVolumeMatchesTheApp(logger as Test.Logger) as Boolean {
-    Test.assertEqual(GlanceDraw.volume(850, false), "850 kg");
-    Test.assertEqual(GlanceDraw.volume(4230, false), "4.2 t");
-    Test.assertEqual(GlanceDraw.volume(4260, false), "4.3 t");
-    Test.assertEqual(GlanceDraw.volume(400, true), "881 lb");
-    Test.assertEqual(GlanceDraw.volume(2000, true), "4.4k lb");
-    return true;
-}
-
 //! Every Analytics screen draws, with a RepFlow session and a Garmin one —
 //! a symbol error in a draw call blanks a screen, and only running it finds it.
 (:test :analytics)
@@ -220,8 +208,6 @@ function testAnalyticsScreensDraw(logger as Test.Logger) as Boolean {
         overview.turnPage(1);
     }
 
-    GlanceDraw.draw(dc, 0, 0, dc.getWidth(), dc.getHeight() / 4);
-    new GlancePreviewView().onUpdate(dc);
     Marquee.endFrame();
     return true;
 }

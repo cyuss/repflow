@@ -45,8 +45,7 @@ ACCENT = "#0092E4"
 #
 # Layouts: "duo" = a hero watch and a second one behind it;
 #          "trio" = three fanned, the middle one forward;
-#          "solo" = one watch, centred;
-#          "progress" = two watches and the glance card floating over them.
+#          "solo" = one watch, centred.
 STORY = [
     ("1-your-order", "01", "Your order", "Your workout.<br><em>Your order.</em>",
      "Station taken? Put it off, train something else, come back with every set intact.",
@@ -66,8 +65,8 @@ STORY = [
      ["10 muscle groups", "82 movements", "Garmin Connect", "Hevy sync"]),
     ("5-progress", "05", "Progress", "Consistency<br><em>you can see.</em>",
      "Your week, month and trend, with your other Garmin activities counted too.",
-     "progress", ["08-analytics-week", "09-analytics-trend", "10-glance"],
-     ["Week · month · 30 days", "Glance", "Full history"]),
+     "duo-even", ["08-analytics-week", "09-analytics-trend"],
+     ["Week · month · 30 days", "Sessions per week", "Full history"]),
 ]
 
 BASE_CSS = """
@@ -204,14 +203,6 @@ def chips(items: list) -> str:
             f'font-weight:600;color:#D7DEE6;z-index:10">{spans}</div>')
 
 
-def glance_card(img: pathlib.Path, cx: int, cy: int, w: int) -> str:
-    h = w * 156 // 376
-    return (f'<img src="{data_uri(img)}" style="position:absolute;left:{cx - w // 2}px;top:{cy - h // 2}px;'
-            f'width:{w}px;height:{h}px;border-radius:{h // 4}px;z-index:6;'
-            f'box-shadow:0 40px 80px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08),'
-            f'0 0 60px rgba(0,146,228,.18)">')
-
-
 def story_html(step: str, eyebrow: str, title: str, sub: str, layout: str, shots: list, feats: list) -> str:
     w = h = 1080
     s = [SHOTS / f"{n}.png" for n in shots]
@@ -226,9 +217,6 @@ def story_html(step: str, eyebrow: str, title: str, sub: str, layout: str, shots
                + watch(s[2], 805, cy + 20, 310, 1, 0.7) + watch(s[1], 540, cy, 420, 3))
     elif layout == "solo":
         art = glow(540, cy, 820) + watch(s[0], 540, cy, 470, 3)
-    else:  # progress: two charts, the glance card over their feet
-        art = (glow(540, cy, 820) + watch(s[0], 350, cy - 70, 370, 2)
-               + watch(s[1], 730, cy - 70, 370, 2) + glance_card(s[2], 540, cy + 190, 480))
     body = f"""
 <style>em {{ font-style: normal; color: {ACCENT}; }}</style>
 <div style="position:absolute;left:0;right:0;top:70px;text-align:center;padding:0 80px">

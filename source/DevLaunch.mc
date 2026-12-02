@@ -12,7 +12,6 @@ import Toybox.Application;
 //! either set, so a shipped app always opens normally.
 //!
 //!   just sim-analytics            open straight on Analytics
-//!   just sim-glance               the glance, centred at its real size
 //!   just sim-recap                the end-of-workout recap of a full session
 //!   just sim-showcase set|rest|overview   a Push Day under way (screenshots)
 //!   ... demo=1                    with a demo year of sessions
@@ -21,7 +20,7 @@ module DevLaunch {
 
     const NORMAL = 0;
     const ANALYTICS = 1;
-    const GLANCE_PREVIEW = 2;
+    // 2 was the glance preview; the glance is gone.
     const RECAP = 3;
     //! A Push Day under way, for the Store screenshots: the set screen, the
     //! rest screen and the overview. See Showcase.
@@ -224,66 +223,5 @@ module RecapDemo {
         var e = new Exercise(id, name, sets, reps, kg, 90);
         e.muscle = muscle;
         return e;
-    }
-}
-
-//! The glance, drawn full screen inside a frame the size of a glance row, so
-//! its layout can be worked on without switching the simulator's glance mode.
-//! It is not a test of the glance's memory limit — only the real glance mode
-//! (`just glance-memory`) is.
-(:analytics)
-class GlancePreviewView extends WatchUi.View {
-
-    public function initialize() {
-        View.initialize();
-    }
-
-    public function onUpdate(dc as Graphics.Dc) as Void {
-        Theme.clear(dc);
-        var w = dc.getWidth();
-        var h = dc.getHeight();
-        // The glance's own drawing area, at its real size: a Fenix 9 Pro
-        // 47 mm hands the glance 349 x 130 (logged from the simulator's glance
-        // mode). Scaled with the screen for other sizes. The card around it
-        // is the glance loop's row.
-        var gw = (w * 349) / 454;
-        var gh = (h * 130) / 454;
-        var gx = (w - gw) / 2;
-        var gy = (h - gh) / 2;
-        var pad = h / 40;
-        var radius = gh / 5;
-        dc.setColor(0x141414, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(gx - pad, gy - pad, gw + pad * 2, gh + pad * 2, radius);
-        dc.setColor(0x2A2A2A, Graphics.COLOR_TRANSPARENT);
-        dc.drawRoundedRectangle(gx - pad, gy - pad, gw + pad * 2, gh + pad * 2, radius);
-        dc.setColor(Theme.colorFaint(), Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, gy - pad * 2 - dc.getFontHeight(Graphics.FONT_XTINY), Graphics.FONT_XTINY,
-            "GLANCE PREVIEW", Graphics.TEXT_JUSTIFY_CENTER);
-        if (dc has :setClip) {
-            dc.setClip(gx - pad, gy - pad, gw + pad * 2, gh + pad * 2);
-        }
-        GlanceDraw.draw(dc, gx, gy, gw, gh);
-        if (dc has :clearClip) {
-            dc.clearClip();
-        }
-    }
-}
-
-(:analytics)
-class GlancePreviewDelegate extends WatchUi.BehaviorDelegate {
-
-    public function initialize() {
-        BehaviorDelegate.initialize();
-    }
-
-    //! START opens what the glance would: Analytics.
-    public function onSelect() as Boolean {
-        AnalyticsNav.overview(WatchUi.SLIDE_LEFT);
-        return true;
-    }
-
-    //! And so does a tap on it, as on a touch watch's glance loop.
-    public function onTap(event as WatchUi.ClickEvent) as Boolean {
-        return onSelect();
     }
 }

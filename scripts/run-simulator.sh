@@ -51,15 +51,9 @@ if [ -n "${REPFLOW_RESET:-}" ]; then
   fi
 fi
 
-# The app opens as itself unless REPFLOW_GLANCE=1 asks for its glance — see
-# sim_glance_mode. Without this, a simulator left in glance mode by the last
-# `just glance-memory` would open every later run on the glance. It may restart
-# the simulator, so it comes before the launch below.
-if [ -n "${REPFLOW_GLANCE:-}" ]; then
-  sim_glance_mode glance
-else
-  sim_glance_mode normal
-fi
+# Older recipes could leave the simulator in glance mode, which would open
+# every run on the (now removed) glance; make sure it opens the app.
+sim_glance_mode normal
 
 # 2. Launch the simulator if it is not already up
 if simulator_running; then

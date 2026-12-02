@@ -7,40 +7,25 @@ import Toybox.WatchUi;
 //! A flexible strength-training watch app: pick any exercise at any time, defer
 //! an occupied machine and come back to it, without losing workout state.
 //!
-//! **The same class starts the glance**, in a few dozen kilobytes with only
-//! `:glance` code loaded — hence the annotation, and hence onStart and onStop
-//! doing nothing that needs the rest of the app. Everything the full app needs
-//! at start-up happens in getInitialView, which the glance never calls.
-(:glance)
+//! RepFlow has no glance: a glance is redrawn by the system on its own
+//! schedule, and its battery cost bought nothing a workout needed.
 class RepFlowApp extends Application.AppBase {
 
-    //! True once the full app is running — never in the glance.
+    //! True once getInitialView has run and the app is on screen.
     private var _foreground as Boolean = false;
-    private var _fromGlance as Boolean = false;
 
     public function initialize() {
         AppBase.initialize();
     }
 
     public function onStart(state as Dictionary?) as Void {
-        var flag = state != null ? (state as Dictionary)[:launchedFromGlance] as Object? : null;
-        _fromGlance = flag instanceof Boolean && (flag as Boolean);
     }
 
-    //! The glance, on devices that have glances for watch apps (Connect IQ 4
-    //! and later). A Fenix 6 never calls this.
-    public function getGlanceView() as [WatchUi.GlanceView] or [WatchUi.GlanceView, WatchUi.GlanceViewDelegate] or Null {
-        return [new RepFlowGlanceView()];
-    }
-
-    //! The phone wrote new settings. Drop the cached copies so the next read
-    //! picks them up; nothing else has to know.
     //! RepFlow's own settings, opened by the watch.
     //!
     //! Whether the watch offers a Settings entry for an app in its list is the
     //! firmware's decision, not the app's — so this cannot be the only way in,
     //! and MENU on the workout picker opens the same menu.
-    (:typecheck(disableGlanceCheck))
     public function getSettingsView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] or Null {
         var menu = AppSettingsMenu.build();
         return [menu, new AppSettingsDelegate(true, menu)];
@@ -49,15 +34,12 @@ class RepFlowApp extends Application.AppBase {
     //! Settings changed — either the athlete's, written from the phone, or the
     //! watch's own. Drop every cached answer so the next read picks them up;
     //! nothing else in the app has to know.
-    (:typecheck(disableGlanceCheck))
     public function onSettingsChanged() as Void {
         Settings.invalidate();
         WatchUi.requestUpdate();
     }
 
     //! The display dimmed, went off or came back (AMOLED watches). See Power.
-    //! Not in the glance, which the system repaints on its own schedule.
-    (:typecheck(disableGlanceCheck))
     public function onDisplayModeChanged() as Void {
         if (_foreground) {
             AppController.instance().onDisplayModeChanged();
@@ -65,8 +47,6 @@ class RepFlowApp extends Application.AppBase {
     }
 
     //! Persist whatever is in progress. The app may be backgrounded at any time.
-    //! Not in the glance: there is no workout there, and no AppController.
-    (:typecheck(disableGlanceCheck))
     public function onStop(state as Dictionary?) as Void {
         if (!_foreground) {
             return;
@@ -74,8 +54,6 @@ class RepFlowApp extends Application.AppBase {
         AppController.instance().onAppStop();
     }
 
-    //! Never called in the glance, so free to reach the whole app.
-    (:typecheck(disableGlanceCheck))
     public function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
         _foreground = true;
         // Anything Hevy has not confirmed gets another try, quietly. The gym
@@ -88,15 +66,6 @@ class RepFlowApp extends Application.AppBase {
         var dev = AnalyticsHooks.devView();
         if (dev != null) {
             return dev;
-        }
-        // The glance opens Analytics, and only Analytics: never the workout
-        // picker, never a session. An interrupted workout stays stored and
-        // comes back the next time the app itself is opened.
-        if (_fromGlance) {
-            var analytics = AnalyticsHooks.fromGlance();
-            if (analytics != null) {
-                return analytics;
-            }
         }
         // An interrupted workout takes priority over the workout picker.
         var restored = SessionRepository.loadActive();

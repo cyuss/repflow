@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-02
+
+### Removed
+
+- **The glance.** The system redraws a glance on its own schedule, and the
+  battery it cost bought nothing a workout needs. The week stays in Analytics.
+  Opening RepFlow always opens the app itself; the small cache 1.1.0 kept for
+  the glance is deleted on the first start.
+
 ## [1.1.0] - 2026-11-18
 
 ### Added

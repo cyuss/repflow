@@ -124,7 +124,6 @@ inject_hevy_key
 # How the app opens, for testing in the simulator — see source/DevLaunch.mc.
 #
 #   REPFLOW_LAUNCH=analytics        open straight on Analytics
-#   REPFLOW_LAUNCH=glance-preview   the glance, full screen
 #   REPFLOW_LAUNCH=recap            the recap of a full demo session
 #   REPFLOW_LAUNCH=showcase-set     a Push Day under way (also -rest, -overview)
 #   REPFLOW_DEMO=1                  overwrite the log with a demo year
@@ -150,12 +149,11 @@ inject_launch_mode() {
   case "$launch" in
     ""|normal)       mode=0 ;;
     analytics)       mode=1 ;;
-    glance-preview)  mode=2 ;;
     recap)           mode=3 ;;
     showcase-set)    mode=4 ;;
     showcase-rest)   mode=5 ;;
     showcase-overview) mode=6 ;;
-    *) die "REPFLOW_LAUNCH must be normal, analytics, glance-preview, recap or showcase-set|rest|overview (got: $launch)" ;;
+    *) die "REPFLOW_LAUNCH must be normal, analytics, recap or showcase-set|rest|overview (got: $launch)" ;;
   esac
   case "$demo" in
     ""|0|no|false) demo=false ;;

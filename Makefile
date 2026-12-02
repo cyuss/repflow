@@ -22,7 +22,7 @@ export TYPECHECK
 
 .PHONY: help doctor bootstrap key devices devices-all devices-missing \
         build build-all test test-watch test-backend sim sim-fresh sim-attach \
-        sim-empty sim-seed sim-seed-forget sim-analytics sim-recap sim-showcase sim-glance glance glance-preview glance-memory \
+        sim-empty sim-seed sim-seed-forget sim-analytics sim-recap sim-showcase \
         shot sideload clean package release-check backend-setup \
         sync-garmin sync-garmin-show sync-hevy sync-hevy-show
 
@@ -105,15 +105,6 @@ sim-showcase: ## A Push Day under way, for screenshots (SCREEN=set|rest|overview
 
 sim-recap: ## The end-of-workout recap of a full demo session, every page filled
 	@REPFLOW_LAUNCH=recap REPFLOW_DETACH=1 scripts/run-simulator.sh $(DEVICE)
-
-sim-glance: ## The glance as the watch shows it, centred; START opens Analytics (DEMO=1)
-	@REPFLOW_LAUNCH=glance-preview REPFLOW_DEMO=$(DEMO) REPFLOW_DETACH=1 scripts/run-simulator.sh $(DEVICE)
-
-glance: sim-glance
-glance-preview: sim-glance
-
-glance-memory: ## The glance in the simulator's glance mode, only to check its memory limit
-	@scripts/glance.sh $(DEVICE)
 
 sim-seed: ## Remember the simulator's workouts, so sim-fresh puts them back
 	@scripts/sim-seed.sh save

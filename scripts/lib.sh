@@ -61,9 +61,8 @@ resolve_sdk() {
 
 # Set the simulator's Settings > Glance Launch Mode: "glance" or "normal".
 #
-# With glance mode on, an app that has a glance starts *as* its glance, and
-# START opens the app from there — RepFlow then opens on Analytics, as it does
-# when launched from the glance loop on the watch.
+# RepFlow no longer has a glance; this only makes sure a simulator left in
+# glance mode by an older recipe opens the app itself.
 #
 # The setting is the `Glance=` line of simulator.ini, read when the simulator
 # starts and written back when it quits. Clicking the menu item from a script

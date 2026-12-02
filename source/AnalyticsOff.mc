@@ -15,10 +15,6 @@ module AnalyticsHooks {
         return null;
     }
 
-    public function fromGlance() as [WatchUi.Views, WatchUi.InputDelegates] or Null {
-        return null;
-    }
-
     public function demoHeartRate() as Number? {
         return null;
     }
@@ -39,11 +35,3 @@ module AnalyticsHooks {
     }
 }
 
-//! These products have no glance for watch apps; the class only has to exist.
-(:glance :noAnalytics)
-class RepFlowGlanceView extends WatchUi.GlanceView {
-
-    public function initialize() {
-        GlanceView.initialize();
-    }
-}

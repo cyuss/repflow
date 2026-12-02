@@ -154,17 +154,6 @@
     <string id="HevyFull">Storage full</string>
     <string id="HevyLastTime">Fetching last time...</string>
     <!-- Analytics -->
-    <string id="GlanceTitle" scope="glance">SESSIONS</string>
-    <string id="GlanceSession" scope="glance">session</string>
-    <string id="GlanceSessions" scope="glance">sessions</string>
-    <string id="GlanceVsPrev" scope="glance">vs last wk</string>
-    <string id="GlanceSamePrev" scope="glance">= last week</string>
-    <string id="GlanceToday" scope="glance">today</string>
-    <string id="GlanceYesterday" scope="glance">yesterday</string>
-    <string id="GlanceDaysAgo" scope="glance">$1$ days ago</string>
-    <string id="GlanceNone" scope="glance">No session this week</string>
-    <string id="GlanceGarmin" scope="glance">Garmin session</string>
-    <string id="GlanceDayLetters" scope="glance">MTWTFSS</string>
     <string id="AnalyticsTitle">Analytics</string>
     <string id="ThisMonth">THIS MONTH</string>
     <string id="Last30Days">LAST 30 DAYS</string>

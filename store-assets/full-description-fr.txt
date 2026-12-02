@@ -26,11 +26,10 @@ Chaque séance se termine par un bilan qui vaut la peine d'être lu :
 - Les records battus
 - Le volume de la semaine par groupe musculaire, pour voir ce que vous négligez
 
-STATISTIQUES ET GLANCE
+STATISTIQUES
 - Votre semaine, votre mois et les 30 derniers jours : séances, durée, volume, séries et répétitions
 - Vos autres activités Garmin comptées aussi, jamais en double
 - Séances par semaine dans le temps, et un historique complet filtrable
-- Un glance qui montre votre semaine jour par jour sans ouvrir l'app
 
 CRÉEZ SUR LA MONTRE
 - 82 mouvements répartis sur dix groupes musculaires

@@ -1,3 +1,4 @@
+import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
@@ -13,22 +14,22 @@ module AnalyticsHooks {
 
     const ENABLED = true;
 
-    //! The session log takes over from the old summaries once, and the glance's
-    //! figures are brought up to date. Cheap after the first run: a flag read
-    //! and two months of the log.
+    //! The session log takes over from the old summaries once. Cheap after
+    //! the first run: a flag read.
     public function onAppStart(now as Number) as Void {
         SessionLog.migrateLegacy();
         if (DevLaunch.DEMO) {
             DevLaunch.seedDemo(now);
         }
-        AnalyticsData.writeGlanceCache(now);
+        // What 1.1.0 kept for its glance, which is gone.
+        try {
+            Application.Storage.deleteValue("agg");
+        } catch (e) {
+        }
     }
 
     //! The screen a simulator build was asked to open on, or null.
     public function devView() as [WatchUi.Views, WatchUi.InputDelegates] or Null {
-        if (DevLaunch.MODE == DevLaunch.GLANCE_PREVIEW) {
-            return [new GlancePreviewView(), new GlancePreviewDelegate()];
-        }
         if (DevLaunch.MODE == DevLaunch.ANALYTICS) {
             return overview();
         }
@@ -39,14 +40,6 @@ module AnalyticsHooks {
             return Showcase.build(DevLaunch.MODE);
         }
         return null;
-    }
-
-    //! What the glance opens: Analytics, and nothing else. BACK from here
-    //! leaves the app for the glance loop rather than landing on the workout
-    //! picker — the glance is for looking, not for starting a session.
-    public function fromGlance() as [WatchUi.Views, WatchUi.InputDelegates] or Null {
-        AnalyticsNav.fromGlance = true;
-        return overview();
     }
 
     //! A heart rate for the staged screenshot screens (Showcase), which the
@@ -68,7 +61,7 @@ module AnalyticsHooks {
         AnalyticsNav.overview(WatchUi.SLIDE_LEFT);
     }
 
-    //! A saved session: logged whole, and the glance told.
+    //! A saved session, logged whole.
     public function onSessionSaved(
         session as WorkoutSession,
         summary as SessionSummary,
@@ -76,6 +69,5 @@ module AnalyticsHooks {
         at as Number
     ) as Void {
         SessionLog.appendSession(session, summary, workout);
-        AnalyticsData.writeGlanceCache(at);
     }
 }
