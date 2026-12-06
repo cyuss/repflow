@@ -406,19 +406,28 @@ module Theme {
         if (dc.getTextWidthInPixels(text, font) <= maxWidth) {
             return text;
         }
-        var cut = text.length();
-        while (cut > 1) {
-            cut--;
-            var candidate = text.substring(0, cut);
+        // Halving, not one letter at a time: a long name used to be measured
+        // once per letter it lost, and a list redraws its rows on every frame
+        // of a scroll. Width only grows with length, so the longest prefix
+        // that fits is found in a handful of measurements.
+        var lo = 1;                     // longest cut known to fit (or 1)
+        var hi = text.length() - 1;     // longest cut worth trying
+        var best = ".";
+        while (lo <= hi) {
+            var mid = (lo + hi) / 2;
+            var candidate = text.substring(0, mid);
             if (candidate == null) {
                 return text;
             }
             var shortened = candidate + ".";
             if (dc.getTextWidthInPixels(shortened, font) <= maxWidth) {
-                return shortened;
+                best = shortened;
+                lo = mid + 1;
+            } else {
+                hi = mid - 1;
             }
         }
-        return ".";
+        return best;
     }
 
     //! Centred text at a fixed size, clipped rather than shrunk.

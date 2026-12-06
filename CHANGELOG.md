@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Opening RepFlow always opens the app itself; the small cache 1.1.0 kept for
   the glance is deleted on the first start.
 
+### Fixed
+
+- **Scrolling the exercise list with the buttons lagged**, where a finger did
+  not. Each frame of the scroll animation measured every long name again,
+  letter by letter; the rows now work their layout out once.
+
 ## [1.1.0] - 2026-11-18
 
 ### Added

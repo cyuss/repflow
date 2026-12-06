@@ -224,9 +224,26 @@ module RowLayout {
 }
 
 //! One exercise: state icon, name, and what is done of it.
+//!
+//! **Drawn cheaply, because it is drawn a lot.** A button press scrolls the
+//! list with an animation, and every frame of it redraws every visible row.
+//! Cutting a long name to the row's width means measuring it again and again,
+//! and doing that for every row on every frame is what made the buttons lag
+//! where a finger, which drags the list without that animation, did not. So
+//! everything that only depends on the row's size is worked out once and kept:
+//! the cut name per font, the "2/4  20 kg" line, the icon. The overview is
+//! built afresh each time it is opened, so nothing kept here can go stale.
 class ExerciseMenuItem extends WatchUi.CustomMenuItem {
 
     private var _exercise as Exercise;
+    private var _sub as String? = null;
+    private var _subClipped as String? = null;
+    //! Font → the name cut to the row's width in that font.
+    private var _nameClipped as Dictionary<Number, String> = ({} as Dictionary<Number, String>);
+    //! Row height → the font the name takes in it.
+    private var _fontFor as Dictionary<Number, Graphics.FontDefinition> =
+        ({} as Dictionary<Number, Graphics.FontDefinition>);
+    private var _icon as StateIcon? = null;
 
     public function initialize(exercise as Exercise) {
         CustomMenuItem.initialize(exercise.id, {});
@@ -244,7 +261,11 @@ class ExerciseMenuItem extends WatchUi.CustomMenuItem {
         // to the caption font left rows a third the height they had room for:
         // legible on a desk, not from a bench at arm's length.
         var subFont = Theme.captionFont();
-        var nameFont = RowLayout.nameFont(dc, height, subFont);
+        var nameFont = _fontFor[height];
+        if (nameFont == null) {
+            nameFont = RowLayout.nameFont(dc, height, subFont);
+            _fontFor[height] = nameFont;
+        }
         var nameHeight = dc.getFontHeight(nameFont);
         var subHeight = dc.getFontHeight(subFont);
         var gap = height / 16;
@@ -258,13 +279,6 @@ class ExerciseMenuItem extends WatchUi.CustomMenuItem {
         // with the name's own line, not with the middle of the two-line block —
         // centred on the block it read as though it belonged to the gap.
         var iconCy = top + nameHeight / 2;
-
-        // Wide spacing, and a space before the unit: "2/4    20 kg" reads as
-        // two facts, "2/420kg" as one run-on. ASCII only — the Fenix 6 Pro has
-        // no glyph for a middot and draws a "?" box instead.
-        var sub = _exercise.completedSetCount().toString() + "/" +
-            _exercise.targetSets.toString() + "    " +
-            Theme.formatPlannedWeight(_exercise.plannedWeight()) + " " + Units.label();
 
         var textWidth = RowLayout.textWidth(dc);
         var nameColor = focused ? Theme.colorText() : Theme.colorDim();
@@ -284,22 +298,52 @@ class ExerciseMenuItem extends WatchUi.CustomMenuItem {
             Marquee.drawAt(dc, textLeft, top, _exercise.name,
                 [nameFont] as Array<Graphics.FontDefinition>, nameColor, textWidth);
         } else {
-            Theme.drawClippedAt(dc, textLeft, top, _exercise.name, nameFont,
-                nameColor, textWidth);
+            var name = _nameClipped[nameFont as Number];
+            if (name == null) {
+                name = Theme.clipToWidth(dc, _exercise.name, nameFont, textWidth);
+                _nameClipped[nameFont as Number] = name;
+            }
+            dc.setColor(nameColor, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(textLeft, top, nameFont, name, Graphics.TEXT_JUSTIFY_LEFT);
         }
 
-        Theme.drawClippedAt(dc, textLeft, top + nameHeight + gap, sub, subFont,
-            focused ? Theme.colorAccent() : Theme.colorFaint(), textWidth);
+        var sub = _subClipped;
+        if (sub == null) {
+            sub = Theme.clipToWidth(dc, _subText(), subFont, textWidth);
+            _subClipped = sub;
+        }
+        dc.setColor(focused ? Theme.colorAccent() : Theme.colorFaint(),
+            Graphics.COLOR_TRANSPARENT);
+        dc.drawText(textLeft, top + nameHeight + gap, subFont, sub,
+            Graphics.TEXT_JUSTIFY_LEFT);
 
         // The icon sits in the left gutter, centred on the row as a whole.
         // StateIcon draws its dot at 44% across its own box rather than in the
         // middle of it, so the box is placed to put that dot where it belongs
         // instead of assuming the two coincide.
         var iconSize = (RowLayout.gutter(dc) * 4) / 5;
-        var icon = new StateIcon(_exercise.state, iconSize);
+        var icon = _icon;
+        if (icon == null) {
+            icon = new StateIcon(_exercise.state, iconSize);
+            _icon = icon;
+        }
         icon.setLocation(RowLayout.iconCentre(dc) - (iconSize * 44) / 100,
             iconCy - iconSize / 2);
         icon.draw(dc);
+    }
+
+    //! Wide spacing, and a space before the unit: "2/4    20 kg" reads as
+    //! two facts, "2/420kg" as one run-on. ASCII only — the Fenix 6 Pro has
+    //! no glyph for a middot and draws a "?" box instead.
+    private function _subText() as String {
+        var sub = _sub;
+        if (sub == null) {
+            sub = _exercise.completedSetCount().toString() + "/" +
+                _exercise.targetSets.toString() + "    " +
+                Theme.formatPlannedWeight(_exercise.plannedWeight()) + " " + Units.label();
+            _sub = sub;
+        }
+        return sub;
     }
 }
 
@@ -307,6 +351,9 @@ class ExerciseMenuItem extends WatchUi.CustomMenuItem {
 class ActionMenuItem extends WatchUi.CustomMenuItem {
 
     private var _label as String;
+    //! Row height → the font the label takes in it. See ExerciseMenuItem.
+    private var _fontFor as Dictionary<Number, Graphics.FontDefinition> =
+        ({} as Dictionary<Number, Graphics.FontDefinition>);
 
     public function initialize(label as String, id as String) {
         CustomMenuItem.initialize(id, {});
@@ -321,7 +368,11 @@ class ActionMenuItem extends WatchUi.CustomMenuItem {
         // "Add exercise" is not reading material: it is a target, it is always
         // the same words, and a target clipped to "Add exercis." looks broken
         // rather than long.
-        var font = RowLayout.labelFont(dc, dc.getHeight(), _label);
+        var font = _fontFor[dc.getHeight()];
+        if (font == null) {
+            font = RowLayout.labelFont(dc, dc.getHeight(), _label);
+            _fontFor[dc.getHeight()] = font;
+        }
         var top = (dc.getHeight() - dc.getFontHeight(font)) / 2;
         if (top < 0) {
             top = 0;
